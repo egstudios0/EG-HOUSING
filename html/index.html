@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>eg-housing</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="messages"></div>
+<div id="hint" hidden></div>
+<div id="visit" hidden><b></b><span></span><time></time></div>
+<div id="window" hidden></div>
+<div id="builder" hidden></div>
+<main id="placer" hidden>
+  <svg id="gizmo" aria-hidden="true">
+    <polyline id="g-tilt"/><polyline id="g-roll"/><polyline id="g-ring"/><line id="g-swing"/>
+    <g id="g-x"><line/><path/></g><g id="g-y"><line/><path/></g><g id="g-z"><line/><path/></g>
+    <circle id="g-front"/><circle id="g-free"/>
+  </svg>
+  <span id="g-label" hidden></span>
+  <div id="bar">
+    <img id="p-image" alt="" hidden>
+    <div class="name"><b id="p-title"></b><span id="p-state"></span></div>
+    <div class="tools">
+      <button type="button" value="turning"><kbd>R</kbd>{{place.turning}}</button>
+      <button type="button" value="straight" id="p-straight" hidden><kbd>T</kbd>{{place.straight}}</button>
+      <button type="button" value="ground"><kbd>F</kbd>{{place.ground}}</button>
+      <button type="button" value="grid"><kbd>G</kbd>{{place.grid}}</button>
+      <button type="button" value="magnet"><kbd>V</kbd>{{place.magnet}}</button>
+      <button type="button" value="axes"><kbd>X</kbd>{{place.axes}}</button>
+    </div>
+    <button type="button" value="cancel">{{ui.cancel}}</button>
+    <button type="button" value="again" id="p-again"><kbd>C</kbd>{{place.again}}</button>
+    <button type="button" value="confirm" id="p-ok"></button>
+  </div>
+  <p id="p-help"><span><kbd>{{ui.right_click}}</kbd>{{place.camera}}</span><span><kbd>{{ui.wheel}}</kbd>{{ui.zoom}}</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>{{place.walk}}</span><span><kbd>Q</kbd><kbd>E</kbd>{{place.rotate}}</span><span><kbd>Enter</kbd>{{place.confirm}}</span></p>
+</main>
+<script src="locale.js" data-then="plans.js app.js extra.js"></script>
+</body>
+</html>
